@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Sylvie Codespace coder worker: Ollama + Qwen coder model + public Cloudflare tunnel.
 set -u
-MODEL="${SYLVIE_CODER_MODEL:-qwen2.5-coder:14b}"
+MODEL="${SYLVIE_CODER_MODEL:-qwen2.5-coder:7b}"
 export GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-steveandrew-rouse/sylvie-codespace-worker}"
 LOG="/tmp/sylvie-worker.log"
 STATUS="/tmp/sylvie-status.log"
 : >"$STATUS"
 exec >>"$LOG" 2>&1
 
+echo "[sylvie-worker] $(date -u +%H:%M:%S) boot model=$MODEL"
 cat > /tmp/publish.py <<'PY'
 import os, sys, json, base64, urllib.request
 path, text = sys.argv[1], sys.argv[2]
@@ -49,16 +50,16 @@ say "starting worker with model $MODEL"
 if ! command -v curl >/dev/null 2>&1; then
   sudo apt-get update -y && sudo apt-get install -y curl ca-certificates
 fi
-
+export PATH="$HOME/.local/bin:$PATH"
 if ! command -v ollama >/dev/null 2>&1; then
-  say "installing Ollama"
-  curl -fsSL https://ollama.com/install.sh | sh || true
-fi
-if ! command -v ollama >/dev/null 2>&1; then
-  say "installing Ollama into user home"
+  say "installing zstd and Ollama"
+  if ! command -v zstd >/dev/null 2>&1; then
+    sudo apt-get update -y && sudo apt-get install -y zstd
+  fi
+  curl -fL --retry 3 -o /tmp/ollama.tar.zst https://ollama.com/download/ollama-linux-amd64.tar.zst || say "ollama download failed"
   mkdir -p "$HOME/.local"
-  curl -fsSL https://ollama.com/download/ollama-linux-amd64.tgz -o /tmp/ollama.tgz
-  tar -C "$HOME/.local" -xzf /tmp/ollama.tgz
+  tar --zstd -C "$HOME/.local" -xf /tmp/ollama.tar.zst || say "ollama extract failed"
+  rm -f /tmp/ollama.tar.zst
   export PATH="$HOME/.local/bin:$PATH"
 fi
 if ! command -v ollama >/dev/null 2>&1; then
@@ -66,8 +67,8 @@ if ! command -v ollama >/dev/null 2>&1; then
   exit 1
 fi
 
-if ollama list 2>/dev/null | awk '{print $1}' | grep -q "^qwen2.5-coder:7b$" && [ "$MODEL" != "qwen2.5-coder:7b" ]; then
-  ollama rm qwen2.5-coder:7b || true
+if ollama list 2>/dev/null | awk '{print $1}' | grep -q "^qwen2.5-coder:14b$" && [ "$MODEL" != "qwen2.5-coder:14b" ]; then
+  ollama rm qwen2.5-coder:14b || true
 fi
 
 if ! curl -fsS -m 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
@@ -88,7 +89,7 @@ say "ollama is listening on 11434"
 CF=/tmp/cloudflared
 if [ ! -x "$CF" ]; then
   say "downloading cloudflared"
-  curl -fsSL -o "$CF" https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 || true
+  curl -fL --retry 3 -o "$CF" https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 || true
   chmod +x "$CF" 2>/dev/null || true
 fi
 if [ ! -x "$CF" ]; then
