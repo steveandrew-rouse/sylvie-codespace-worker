@@ -1,7 +1,1 @@
-[sylvie-worker] 12:50:30 starting worker with model qwen2.5-coder:7b
-[sylvie-worker] 12:50:31 installing zstd and Ollama
-[sylvie-worker] 12:51:05 starting ollama serve
-[sylvie-worker] 12:51:25 ollama is listening on 11434
-[sylvie-worker] 12:51:26 downloading cloudflared
-[sylvie-worker] 12:51:35 tunnel URL https://lease-joy-popularity-directories.trycloudflare.com/v1; checking tunnel
-[sylvie-worker] 12:52:52 tunnel did not answer: 2026-12-17T12:51:39Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b496d5a9-48a1-41bd-9076-9fbd5c32bb5d status=pass target=region1.v2.argotunnel.com 2026-12-17T12:51:39Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b496d5a9-48a1-41bd-9076-9fbd5c
+[sylvie-worker] 12:54:40 starting worker with model qwen2.5-coder:7b
