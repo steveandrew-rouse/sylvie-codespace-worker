@@ -1,2 +1,3 @@
 [sylvie-worker] 12:54:40 starting worker with model qwen2.5-coder:7b
 [sylvie-worker] 12:54:42 installing zstd and Ollama
+[sylvie-worker] 12:55:12 starting ollama serve
