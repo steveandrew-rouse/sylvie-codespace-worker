@@ -2,8 +2,8 @@
   "name": "Sylvie AI Worker",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   "hostRequirements": {
-    "cpus": 2,
-    "memory": "8gb"
+    "cpus": 4,
+    "memory": "16gb"
   },
   "forwardPorts": [11434],
   "portsAttributes": {
@@ -14,7 +14,7 @@
     }
   },
   "remoteEnv": {
-    "SYLVIE_CODER_MODEL": "qwen2.5-coder:7b",
+    "SYLVIE_CODER_MODEL": "qwen2.5-coder:14b",
     "OLLAMA_KEEP_ALIVE": "30m"
   },
   "postStartCommand": "bash .devcontainer/start-worker.sh"
