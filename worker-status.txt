@@ -1,0 +1,1 @@
+[sylvie-worker] 12:47:08 starting worker with model qwen2.5-coder:14b
