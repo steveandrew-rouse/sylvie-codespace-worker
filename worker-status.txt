@@ -2,3 +2,4 @@
 [sylvie-worker] 12:54:42 installing zstd and Ollama
 [sylvie-worker] 12:55:12 starting ollama serve
 [sylvie-worker] 12:55:17 ollama is listening on 11434
+[sylvie-worker] 12:55:18 downloading cloudflared
