@@ -6,3 +6,4 @@
 [sylvie-worker] 12:55:27 worker URL live at https://berlin-watching-card-innovative.trycloudflare.com/v1
 [sylvie-worker] 12:55:29 pulling model qwen2.5-coder:7b (this can take a few minutes)
 [sylvie-worker] 12:57:10 warming up model qwen2.5-coder:7b
+[sylvie-worker] 12:57:29 READY model=qwen2.5-coder:7b url=https://berlin-watching-card-innovative.trycloudflare.com/v1
