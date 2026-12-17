@@ -3,3 +3,4 @@
 [sylvie-worker] 12:51:05 starting ollama serve
 [sylvie-worker] 12:51:25 ollama is listening on 11434
 [sylvie-worker] 12:51:26 downloading cloudflared
+[sylvie-worker] 12:51:35 tunnel URL https://lease-joy-popularity-directories.trycloudflare.com/v1; checking tunnel
