@@ -8,7 +8,6 @@ STATUS="/tmp/sylvie-status.log"
 : >"$STATUS"
 exec >>"$LOG" 2>&1
 
-echo "[sylvie-worker] $(date -u +%H:%M:%S) boot model=$MODEL"
 cat > /tmp/publish.py <<'PY'
 import os, sys, json, base64, urllib.request
 path, text = sys.argv[1], sys.argv[2]
@@ -67,10 +66,6 @@ if ! command -v ollama >/dev/null 2>&1; then
   exit 1
 fi
 
-if ollama list 2>/dev/null | awk '{print $1}' | grep -q "^qwen2.5-coder:14b$" && [ "$MODEL" != "qwen2.5-coder:14b" ]; then
-  ollama rm qwen2.5-coder:14b || true
-fi
-
 if ! curl -fsS -m 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
   say "starting ollama serve"
   setsid env OLLAMA_HOST=0.0.0.0:11434 OLLAMA_KEEP_ALIVE=30m OLLAMA_NUM_PARALLEL=1 ollama serve </dev/null >/tmp/ollama.log 2>&1 &
@@ -109,17 +104,6 @@ if [ -z "$TUNNEL" ]; then
   exit 1
 fi
 WORKER_URL="$TUNNEL/v1"
-say "tunnel URL $WORKER_URL; checking tunnel"
-OK=0
-for i in $(seq 1 25); do
-  if curl -fsS -m 6 "$WORKER_URL/models" >/dev/null 2>&1; then OK=1; break; fi
-  sleep 3
-done
-if [ "$OK" != "1" ]; then
-  say "tunnel did not answer: $(tail -8 /tmp/cloudflared.log | tr '\n' ' ' | cut -c1-320)"
-  exit 1
-fi
-say "publishing worker URL"
 python3 /tmp/publish.py worker-url.txt "$WORKER_URL" >>"$LOG" 2>&1 || true
 say "worker URL live at $WORKER_URL"
 
