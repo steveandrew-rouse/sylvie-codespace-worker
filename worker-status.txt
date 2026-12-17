@@ -3,3 +3,4 @@
 [sylvie-worker] 12:55:12 starting ollama serve
 [sylvie-worker] 12:55:17 ollama is listening on 11434
 [sylvie-worker] 12:55:18 downloading cloudflared
+[sylvie-worker] 12:55:27 worker URL live at https://berlin-watching-card-innovative.trycloudflare.com/v1
