@@ -1,3 +1,4 @@
 [sylvie-worker] 12:47:08 starting worker with model qwen2.5-coder:14b
 [sylvie-worker] 12:47:09 installing Ollama
 [sylvie-worker] 12:47:11 installing Ollama into user home
+[sylvie-worker] 12:47:12 Ollama install failed
