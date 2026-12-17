@@ -1,1 +1,2 @@
 [sylvie-worker] 12:50:30 starting worker with model qwen2.5-coder:7b
+[sylvie-worker] 12:50:31 installing zstd and Ollama
