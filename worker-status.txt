@@ -1,9 +1,1 @@
-[sylvie-worker] 12:54:40 starting worker with model qwen2.5-coder:7b
-[sylvie-worker] 12:54:42 installing zstd and Ollama
-[sylvie-worker] 12:55:12 starting ollama serve
-[sylvie-worker] 12:55:17 ollama is listening on 11434
-[sylvie-worker] 12:55:18 downloading cloudflared
-[sylvie-worker] 12:55:27 worker URL live at https://berlin-watching-card-innovative.trycloudflare.com/v1
-[sylvie-worker] 12:55:29 pulling model qwen2.5-coder:7b (this can take a few minutes)
-[sylvie-worker] 12:57:10 warming up model qwen2.5-coder:7b
-[sylvie-worker] 12:57:29 READY model=qwen2.5-coder:7b url=https://berlin-watching-card-innovative.trycloudflare.com/v1
+[sylvie-worker] 08:41:24 starting worker with model qwen2.5-coder:7b
