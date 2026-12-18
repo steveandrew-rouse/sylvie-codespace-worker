@@ -1,1 +1,2 @@
 [sylvie-worker] 14:33:16 starting worker with model qwen2.5-coder:7b
+[sylvie-worker] 14:33:18 starting ollama serve
