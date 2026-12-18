@@ -1,2 +1,3 @@
 [sylvie-worker] 08:41:24 starting worker with model qwen2.5-coder:7b
 [sylvie-worker] 08:41:29 starting ollama serve
+[sylvie-worker] 08:41:40 ollama is listening on 11434
