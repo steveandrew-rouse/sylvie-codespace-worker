@@ -2,3 +2,4 @@
 [sylvie-worker] 14:33:18 starting ollama serve
 [sylvie-worker] 14:33:21 ollama is listening on 11434
 [sylvie-worker] 14:33:22 downloading cloudflared
+[sylvie-worker] 14:33:31 worker URL live at https://ownership-que-ice-casual.trycloudflare.com/v1
