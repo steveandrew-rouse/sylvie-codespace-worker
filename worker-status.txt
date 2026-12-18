@@ -3,3 +3,4 @@
 [sylvie-worker] 08:41:40 ollama is listening on 11434
 [sylvie-worker] 08:41:41 downloading cloudflared
 [sylvie-worker] 08:41:50 worker URL live at https://cheats-revenues-africa-and.trycloudflare.com/v1
+[sylvie-worker] 08:41:51 warming up model qwen2.5-coder:7b
