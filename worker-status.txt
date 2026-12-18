@@ -4,3 +4,4 @@
 [sylvie-worker] 14:33:22 downloading cloudflared
 [sylvie-worker] 14:33:31 worker URL live at https://ownership-que-ice-casual.trycloudflare.com/v1
 [sylvie-worker] 14:33:32 warming up model qwen2.5-coder:7b
+[sylvie-worker] 14:37:50 READY model=qwen2.5-coder:7b url=https://ownership-que-ice-casual.trycloudflare.com/v1
