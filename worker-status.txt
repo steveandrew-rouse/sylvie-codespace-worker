@@ -4,3 +4,4 @@
 [sylvie-worker] 08:41:41 downloading cloudflared
 [sylvie-worker] 08:41:50 worker URL live at https://cheats-revenues-africa-and.trycloudflare.com/v1
 [sylvie-worker] 08:41:51 warming up model qwen2.5-coder:7b
+[sylvie-worker] 08:46:36 READY model=qwen2.5-coder:7b url=https://cheats-revenues-africa-and.trycloudflare.com/v1
