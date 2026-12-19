@@ -7,3 +7,4 @@
 [sylvie-worker] 07:53:03 starting Rust worker on 127.0.0.1:8642
 [sylvie-worker] 07:53:04 Rust worker is listening on 8642
 [sylvie-worker] 07:53:05 downloading cloudflared
+[sylvie-worker] 07:53:12 worker URL live at https://thumbnails-survivors-bureau-vessel.trycloudflare.com/v1 (engine=rust port=8642)
