@@ -9,3 +9,4 @@
 [sylvie-worker] 07:53:05 downloading cloudflared
 [sylvie-worker] 07:53:12 worker URL live at https://thumbnails-survivors-bureau-vessel.trycloudflare.com/v1 (engine=rust port=8642)
 [sylvie-worker] 07:53:13 pulling model qwen2.5-coder:7b (this can take a few minutes)
+[sylvie-worker] 07:54:55 warming up model qwen2.5-coder:7b
