@@ -5,10 +5,15 @@
     "cpus": 4,
     "memory": "16gb"
   },
-  "forwardPorts": [11434],
+  "forwardPorts": [11434, 8642],
   "portsAttributes": {
     "11434": {
       "label": "Sylvie coder model",
+      "onAutoForward": "ignore",
+      "visibility": "public"
+    },
+    "8642": {
+      "label": "Sylvie Rust worker",
       "onAutoForward": "ignore",
       "visibility": "public"
     }
