@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sylvie Codespace coder worker: Ollama + Qwen coder model + public Cloudflare tunnel.
+# Sylvie Codespace coder worker: Ollama + Qwen coder model + Rust worker + public Cloudflare tunnel.
 set -u
 MODEL="${SYLVIE_CODER_MODEL:-qwen2.5-coder:7b}"
 export GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-steveandrew-rouse/sylvie-codespace-worker}"
@@ -7,6 +7,11 @@ LOG="/tmp/sylvie-worker.log"
 STATUS="/tmp/sylvie-status.log"
 : >"$STATUS"
 exec >>"$LOG" 2>&1
+
+cd "$(dirname "$0")/.." 2>/dev/null || true
+if [ -d .git ]; then
+  git fetch --quiet origin main 2>/dev/null && git checkout --quiet main 2>/dev/null && git reset --hard --quiet origin/main 2>/dev/null || true
+fi
 
 cat > /tmp/publish.py <<'PY'
 import os, sys, json, base64, urllib.request
@@ -81,6 +86,44 @@ if ! curl -fsS -m 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
 fi
 say "ollama is listening on 11434"
 
+# ---- Rust worker (std-only, built from worker-rs/) ----
+if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi
+if ! command -v cargo >/dev/null 2>&1; then
+  say "installing Rust toolchain with rustup"
+  curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable >>"$LOG" 2>&1 || say "rustup install failed"
+  [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+fi
+RUST_OK=0
+if command -v cargo >/dev/null 2>&1 && [ -f worker-rs/Cargo.toml ]; then
+  say "building Rust worker"
+  if cargo build --release --manifest-path worker-rs/Cargo.toml >>"$LOG" 2>&1; then
+    RUST_OK=1
+  else
+    say "Rust build failed, see log"
+  fi
+fi
+TARGET_PORT=11434
+pkill -f "target/release/sylvie-worker" 2>/dev/null || true
+if [ "$RUST_OK" = "1" ] && [ -x worker-rs/target/release/sylvie-worker ]; then
+  say "starting Rust worker on 127.0.0.1:8642"
+  setsid env OLLAMA_URL=http://127.0.0.1:11434 SYLVIE_WORKER_PORT=8642 ./worker-rs/target/release/sylvie-worker </dev/null >>"$LOG" 2>&1 &
+  UP=0
+  for i in $(seq 1 20); do
+    if curl -fsS -m 2 http://127.0.0.1:8642/health >/dev/null 2>&1; then UP=1; break; fi
+    sleep 1
+  done
+  if [ "$UP" = "1" ]; then
+    TARGET_PORT=8642
+    say "Rust worker is listening on 8642"
+  else
+    say "Rust worker did not answer, using Ollama port 11434 directly"
+  fi
+else
+  say "Rust worker is not available, using Ollama port 11434 directly"
+fi
+ENGINE="ollama"
+[ "$TARGET_PORT" = "8642" ] && ENGINE="rust"
+
 CF=/tmp/cloudflared
 if [ ! -x "$CF" ]; then
   say "downloading cloudflared"
@@ -91,8 +134,8 @@ if [ ! -x "$CF" ]; then
   say "cloudflared missing"
   exit 1
 fi
-pkill -f "cloudflared tunnel --url http://127.0.0.1:11434" 2>/dev/null || true
-setsid "$CF" tunnel --url http://127.0.0.1:11434 --no-autoupdate --protocol http2 </dev/null >/tmp/cloudflared.log 2>&1 &
+pkill -f "cloudflared tunnel" 2>/dev/null || true
+setsid "$CF" tunnel --url "http://127.0.0.1:$TARGET_PORT" --no-autoupdate --protocol http2 </dev/null >/tmp/cloudflared.log 2>&1 &
 TUNNEL=""
 for i in $(seq 1 40); do
   TUNNEL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1)
@@ -105,14 +148,14 @@ if [ -z "$TUNNEL" ]; then
 fi
 WORKER_URL="$TUNNEL/v1"
 python3 /tmp/publish.py worker-url.txt "$WORKER_URL" >>"$LOG" 2>&1 || true
-say "worker URL live at $WORKER_URL"
+say "worker URL live at $WORKER_URL (engine=$ENGINE port=$TARGET_PORT)"
 
 if ! ollama list 2>/dev/null | awk '{print $1}' | grep -q "^${MODEL}$"; then
   say "pulling model $MODEL (this can take a few minutes)"
   ollama pull "$MODEL" >>"$LOG" 2>&1 || say "model pull failed"
 fi
 say "warming up model $MODEL"
-curl -s -m 300 http://127.0.0.1:11434/v1/chat/completions \
+curl -s -m 300 "http://127.0.0.1:$TARGET_PORT/v1/chat/completions" \
   -H 'content-type: application/json' \
   -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":1}" >/dev/null || true
-say "READY model=$MODEL url=$WORKER_URL"
+say "READY model=$MODEL url=$WORKER_URL engine=$ENGINE port=$TARGET_PORT"
