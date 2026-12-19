@@ -2,3 +2,4 @@
 [sylvie-worker] 07:51:42 installing zstd and Ollama
 [sylvie-worker] 07:52:04 starting ollama serve
 [sylvie-worker] 07:52:07 ollama is listening on 11434
+[sylvie-worker] 07:52:08 installing Rust toolchain with rustup
