@@ -5,3 +5,4 @@
 [sylvie-worker] 07:52:08 installing Rust toolchain with rustup
 [sylvie-worker] 07:53:00 building Rust worker
 [sylvie-worker] 07:53:03 starting Rust worker on 127.0.0.1:8642
+[sylvie-worker] 07:53:04 Rust worker is listening on 8642
